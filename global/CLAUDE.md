@@ -1,6 +1,6 @@
 # Global instructions
 
-Applies to every coding-agent session on this machine, in any directory.
+Applies to every coding-agent session that loads this file.
 A repo's own `CLAUDE.md` or `AGENTS.md` adds to this. If they conflict, the repo wins on style and conventions; the Safety section always holds.
 
 ## Safety
