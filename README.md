@@ -4,7 +4,7 @@ One place for how I work with coding agents, shared by Claude Code, Codex and ot
 
 | File | For | What it is |
 |---|---|---|
-| [workflow/WORKFLOW.md](workflow/WORKFLOW.md) | you **and** agents | The step-by-step flow, decision tree, cheat sheet. Point agents here. |
+| [workflow/WORKFLOW.md](workflow/WORKFLOW.md) | you **and** agents | Which path to take, the steps, and the rules for agents. Point agents here. |
 | [workflow/PRINCIPLES.md](workflow/PRINCIPLES.md) | you | Why the workflow is shaped this way: context, effort, determinism, trust, language. |
 | [global/CLAUDE.md](global/CLAUDE.md) | agents | Global rules for every session. `AGENTS.md` beside it is a symlink to it. |
 | [install.sh](install.sh) | you | Links the global rules into `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, backing up what was there. |
