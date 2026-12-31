@@ -7,7 +7,8 @@ One place for how I work with coding agents, shared by Claude Code, Codex and ot
 | [workflow/WORKFLOW.md](workflow/WORKFLOW.md) | you **and** agents | Which path to take, the steps, and the rules for agents. |
 | [workflow/PRINCIPLES.md](workflow/PRINCIPLES.md) | you | Why the workflow is shaped this way: context, effort, determinism, trust, language. |
 | [global/CLAUDE.md](global/CLAUDE.md) | agents | The global rules for every session, in any project. `AGENTS.md` beside it is a symlink to it. |
-| [install.sh](install.sh) | you | Links the global rules into Claude Code and Codex on a machine. |
+| [skills/docs-diagrams](skills/docs-diagrams/SKILL.md) | agents | How to draw the diagrams in my docs, with the drawing code and logos. |
+| [install.sh](install.sh) | you | Links the global rules and my own skills into Claude Code and Codex on a machine. |
 
 **Learning it:** read WORKFLOW.md once, then use the main flow on one real, medium-sized change: `/grill-with-docs` → `/implement` → `/retro`. Add `/to-spec` + `/to-tickets` + `/implement-spec` the first time something doesn't fit in one session. Read PRINCIPLES.md after that; it lands better once you've felt the problems.
 
@@ -44,6 +45,8 @@ Once per machine. Clone this repo to `~/personal/ai-workspace` (the docs refer t
 ```
 
 It replaces `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` with links to `global/CLAUDE.md`, keeping backups. After that, edit only `global/CLAUDE.md`; every session started afterwards uses the new version.
+
+It also links every folder in `skills/` into `~/.claude/skills` and `~/.agents/skills`. Run it again after adding a skill.
 
 ## 3. Set up a project
 

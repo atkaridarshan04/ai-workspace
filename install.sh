@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Link the global agent instructions into place. Safe to re-run; anything replaced is backed up.
+# Link the global agent instructions and skills into place. Safe to re-run; anything replaced is backed up.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -23,3 +23,9 @@ link() {
 
 link "$REPO/global/CLAUDE.md" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/CLAUDE.md"
 link "$REPO/global/CLAUDE.md" "${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
+
+for skill in "$REPO"/skills/*/; do
+    skill="${skill%/}"
+    link "$skill" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/${skill##*/}"
+    link "$skill" "$HOME/.agents/skills/${skill##*/}"
+done
