@@ -9,7 +9,7 @@ How to take a change from idea to merged code with a coding agent and a set of a
 - **Skills you may start yourself:** `tdd`, `code-review`, `pr`, `diagnosing-bugs`, `prototype`, `domain-modeling`, `codebase-design`, `research`, `wizard`, `grilling`, `writing-for-agents`. Suggest any other skill as the next step and wait for the human to start it.
 - **`code-review` means the skill from this set.** In Claude Code use `mattpocock-skills:code-review`; plain `/code-review` is an unrelated built-in.
 - **No skills installed?** Read the skill's `SKILL.md` and follow it; `../README.md` says where to find them.
-- **Repo not set up?** If there is no `## Agent skills` block in `CLAUDE.md`/`AGENTS.md`, ask the human to run `/setup-matt-pocock-skills` before the first engineering skill. If the repo has no `CLAUDE.md` and its `AGENTS.md` is a symlink, create a `CLAUDE.md` first: otherwise setup writes this repo's settings into the shared rules.
+- **Repo not set up?** If there is no `## Agent skills` block in `CLAUDE.md`/`AGENTS.md`, ask the human to run `/setup-matt-pocock-skills` before the first engineering skill.
 - **Use the repo's language.** Read `GLOSSARY.md` and the relevant ADRs in `docs/adr/` first, and use those terms everywhere. If they don't exist, carry on.
 - **Start subagents with a fresh context**, not a fork of this conversation.
 

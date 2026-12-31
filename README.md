@@ -6,8 +6,8 @@ One place for how I work with coding agents, shared by Claude Code, Codex and ot
 |---|---|---|
 | [workflow/WORKFLOW.md](workflow/WORKFLOW.md) | you **and** agents | Which path to take, the steps, and the rules for agents. |
 | [workflow/PRINCIPLES.md](workflow/PRINCIPLES.md) | you | Why the workflow is shaped this way: context, effort, determinism, trust, language. |
-| [global/CLAUDE.md](global/CLAUDE.md) | agents | The shared rules, for every project that loads them. `AGENTS.md` beside it is a symlink to it. |
-| [install.sh](install.sh) | you | Optional: makes the shared rules global on a machine. |
+| [global/CLAUDE.md](global/CLAUDE.md) | agents | The global rules for every session, in any project. `AGENTS.md` beside it is a symlink to it. |
+| [install.sh](install.sh) | you | Links the global rules into Claude Code and Codex on a machine. |
 
 **Learning it:** read WORKFLOW.md once, then use the main flow on one real, medium-sized change: `/grill-with-docs` → `/implement` → `/retro`. Add `/to-spec` + `/to-tickets` + `/implement-spec` the first time something doesn't fit in one session. Read PRINCIPLES.md after that; it lands better once you've felt the problems.
 
@@ -35,33 +35,22 @@ Once per machine. The workflow runs on the open-source [mattpocock/skills](https
 - The trigger may not be `/`; check how yours invokes skills.
 - An agent that can't install skills can read them at `https://raw.githubusercontent.com/mattpocock/skills/main/skills/<area>/<name>/SKILL.md` (areas: `engineering`, `productivity`).
 
-## 2. Use it in a project
+## 2. Make the rules global
 
-Clone this repo to `~/personal/ai-workspace` (the docs refer to that path). Then, in the root of the project:
+Once per machine. Clone this repo to `~/personal/ai-workspace` (the docs refer to that path), then run:
 
 ```bash
-echo '@~/personal/ai-workspace/global/CLAUDE.md' > CLAUDE.local.md
-[ -e AGENTS.md ] || ln -s ~/personal/ai-workspace/global/CLAUDE.md AGENTS.md
-[ -e CLAUDE.md ] || echo "# $(basename "$PWD")" > CLAUDE.md
-printf '/CLAUDE.local.md\n/AGENTS.md\n' >> "$(git rev-parse --git-path info/exclude)"
+./install.sh
 ```
 
-| File | What it does | In Git? |
-|---|---|---|
-| `CLAUDE.local.md` | Loads the shared rules in Claude Code | No |
-| `AGENTS.md` | Symlink that loads them in Codex and others | No |
-| `CLAUDE.md` | The project's own instructions | Yes |
+It replaces `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` with links to `global/CLAUDE.md`, keeping backups. After that, edit only `global/CLAUDE.md`; every session started afterwards uses the new version.
 
-Then run `/setup-matt-pocock-skills` once in the project.
+## 3. Set up a project
 
-- **`CLAUDE.md` must exist before setup.** Without it, setup follows the symlink and writes the project's settings into the shared rules.
-- **If the project already has its own `AGENTS.md`,** it is kept. Add a pointer to the shared rules in it, and leave `/AGENTS.md` out of the last command.
-- **To change the shared rules,** edit only `global/CLAUDE.md`. Every project that loads them picks up the change in its next session.
+Run `/setup-matt-pocock-skills` once in the project. The project's own instructions go in its own `CLAUDE.md` or `AGENTS.md`; don't copy or link the global rules there, or they load twice.
 
-## Other ways to use it
+## Use it for one session
 
-**For one session,** paste:
+On a machine or agent without the global rules, paste:
 
 > Read `~/personal/ai-workspace/workflow/WORKFLOW.md` and follow it as the working process for this task. Tell me which step we're at and suggest the next skill; don't run user-invoked skills yourself.
-
-**For every project on a machine,** run `./install.sh`. It replaces `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` with links to the shared rules, keeping backups.
